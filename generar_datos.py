@@ -38,6 +38,10 @@ def ensuciar(ventas):
         if random.random() < 0.05:
             res.append(venta.copy())
         res.append(venta)
+        if random.random() < 0.05:
+            venta["producto"] = venta["producto"].lower()  
+        if random.random() < 0.05:
+            venta["producto"] = " " + venta["producto"] + " "         
     return res
 
 ventas = ensuciar(ventas)
@@ -47,4 +51,5 @@ df.to_csv("ventas.csv", index=False)
 
 print(df.isna().sum())
 print(df.duplicated().sum())
+print(df["producto"].value_counts())
 print(df.head())
