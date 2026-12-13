@@ -30,8 +30,21 @@ ventas = []
 for _ in range(300):
     ventas.append(generar_venta())
     
+def ensuciar(ventas):
+    res = []
+    for venta in ventas:
+        if random.random() < 0.05:
+            venta["cantidad"] = None
+        if random.random() < 0.05:
+            res.append(venta.copy())
+        res.append(venta)
+    return res
+
+ventas = ensuciar(ventas)
+    
 df = pd.DataFrame(ventas)
 df.to_csv("ventas.csv", index=False)
 
-    
+print(df.isna().sum())
+print(df.duplicated().sum())
 print(df.head())
